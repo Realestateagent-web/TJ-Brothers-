@@ -763,7 +763,7 @@
           <strong>Weeknights 5:30 and 7:30 PM · Saturdays 9 AM – 12 PM · Eastern time.</strong><br>
           Your date and time carry over to the form — you just add your email. Requesting a slot
           doesn't charge you; we confirm availability first, then send Zelle details. Need a time
-          you don't see? Email <strong>wyattnie0827@gmail.com</strong>.
+          you don't see? Call or text <strong>703-910-0066</strong> or email <strong>wyattnie0827@gmail.com</strong>.
         </p>
       </div>
     </div>
@@ -1091,6 +1091,15 @@
   // as the page shows it, e.g. 'Saturday, September 12, 9:00 - 10:00 AM ET'
   var BOOKED_MANUAL = [];
 
+  // Block entire days — add dates in 'YYYY-MM-DD' format.
+  // Examples: Christmas Eve, Christmas, New Year's Eve, New Year's Day.
+  var BLOCKED_DATES = [
+    '2026-12-24',  // Christmas Eve
+    '2026-12-25',  // Christmas Day
+    '2026-12-31',  // New Year's Eve
+    '2027-01-01'   // New Year's Day
+  ];
+
   var RATE = 30;              // dollars per hour
   var BOOK_AHEAD_DAYS = 60;   // how far ahead people may book
   var MIN_NOTICE_DAYS = 1;    // no same-day bookings
@@ -1153,9 +1162,14 @@
     function sameDay(a, b) {
       return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
     }
+    function pad2(n) { return n < 10 ? '0' + n : '' + n; }
+    function isoDate(d) {
+      return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+    }
     function bookable(d) {
       if (d < minDate || d > maxDate) return false;
       if (!(AVAILABILITY[d.getDay()] || []).length) return false;
+      if (BLOCKED_DATES.indexOf(isoDate(d)) !== -1) return false;
       return !dayFull(d);
     }
 
